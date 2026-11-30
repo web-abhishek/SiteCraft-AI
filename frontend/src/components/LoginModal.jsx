@@ -20,19 +20,16 @@ const LoginModal = ({ openmod, onClose }) => {
 
   const handleGoogleAuth = async () => {
     try {
-      // Step 1: Firebase Google authentication
       const result = await signInWithPopup(auth, provider);
 
       const firebaseUser = result.user;
 
-      // Step 2: Get user information
       const userData = {
         name: firebaseUser.displayName,
         email: firebaseUser.email,
         avatar: firebaseUser.avatar,
       };
 
-      // Step 3: Send user information to Express backend
       const response = await axios.post(
         `${serverUrl}/api/auth/google`,
         userData,
@@ -41,10 +38,8 @@ const LoginModal = ({ openmod, onClose }) => {
         },
       );
 
-      // Step 4: Store user information in Redux
       dispatch(setUserData(response.data));
 
-      // Step 5: Close login modal
       onClose();
 
       console.log("Login successful:", response.data);
