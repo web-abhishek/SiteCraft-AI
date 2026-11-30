@@ -9,7 +9,7 @@ const googleAuth = async (req, res) => {
         message: "Email is required",
       });
     }
-    const user = await userModel.findOne({ email });
+    let user = await userModel.findOne({ email });
 
     if (!user) {
       user = await userModel.create({ name, email, avatar });
@@ -21,10 +21,13 @@ const googleAuth = async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false,
+      secure: true,
       sameSite: "strict",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+    console.log("Generated JWT:", token);
+console.log("Cookie set successfully");
+console.log("Request body:", req.body);
 
     res.status(200).json(user);
   } catch (error) {
@@ -34,13 +37,18 @@ const googleAuth = async (req, res) => {
   }
 };
 
-const logOut = async (req, res) => {
+const logout = async (req, res) => {
   try {
-    return res.clearCookie("token", {
+     res.clearCookie("token", {
       httpOnly: true,
       secure: false,
       sameSite: "strict",
     });
+
+    return res.status(200).json({
+      message: "Logged out successfully",
+    });
+
   } catch (error) {
     return res.status(500).json({
       message: `Logout error ${error}`,
@@ -50,5 +58,5 @@ const logOut = async (req, res) => {
 
 module.exports = {
   googleAuth,
-  logOut
+  logout
 }

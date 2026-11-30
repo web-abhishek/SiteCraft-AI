@@ -1,9 +1,9 @@
 const express = require("express");
-const { googleAuth, logOut } = require("../controllers/auth.controller");
+const { googleAuth, logout } = require("../controllers/auth.controller");
 
 const authRouter = express.Router();
 
 authRouter.post("/google", googleAuth);
-authRouter.get("/logout", logOut);
+authRouter.get("/logout", logout);
 
 module.exports=  authRouter;

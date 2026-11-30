@@ -1,13 +1,29 @@
 import * as motion from "motion/react-client";
 import LoginModal from "../components/LoginModal";
 import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Coins } from "lucide-react";
+import axios from "axios"
+import { serverUrl } from "../App";
+import { setUserData } from "../redux/userSlice";
+
+
 const Home = () => {
   const [openModal, setOpenModal] = useState(false);
-
+  const [openProfile, setOpenProfile] = useState(false)
   const userData = useSelector((store) => store.user.userData);
   console.log(userData);
+
+  const dispatch = useDispatch();
+  
+  const handleLogout = async ()=>{
+    try {
+      await axios.get(`${serverUrl}/api/auth/logout`, {withCredentials: true})
+      dispatch(setUserData(null))
+    } catch (error) {
+      console.log(error)
+    }
+  }
 
   const highlights = [
     {
@@ -23,6 +39,8 @@ const Home = () => {
       description: "Build modern, responsive websites with AI.",
     },
   ];
+
+  
 
   return (
     <div className="relative min-h-screen bg-[#040404] text-white overflow-hidden">
@@ -63,21 +81,24 @@ const Home = () => {
                     `https://ui-avatars.com/api/?name=${userData.name}`
                   }
                   className="border border-blue-800 rounded-full w-12 h-12 cursor-pointer"
-                />
+                  onClick={()=>setOpenProfile(!openProfile)}
+                />    
+                {openProfile && 
                 <div className="absolute top-15 right-2 shadow-lg p-4 rounded-2xl ">
                   <p className="text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer">
                     {userData.name}
                     <br></br>
                     {userData.email}
                   </p>
-                  <div className="flex gap-2 text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer">
+                  <div className="md:hidden flex gap-2 text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer">
                     <Coins></Coins>
-                    {userData.credits} 
+                    {userData.credits}
                     Credits Left
                   </div>
                   <p className="text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer">Dashboard</p>
-                  <p className="text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer">Logout</p>
+                  <p className="text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer" onClick={handleLogout}>Logout</p>
                 </div>
+                }
               </div>
             )}
           </div>
