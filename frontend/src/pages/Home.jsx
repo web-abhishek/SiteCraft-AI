@@ -6,6 +6,7 @@ import { Coins } from "lucide-react";
 import axios from "axios"
 import { serverUrl } from "../App";
 import { setUserData } from "../redux/userSlice";
+import { useNavigate } from "react-router-dom";
 
 
 const Home = () => {
@@ -15,6 +16,8 @@ const Home = () => {
   console.log(userData);
 
   const dispatch = useDispatch();
+
+  const navigate = useNavigate();
   
   const handleLogout = async ()=>{
     try {
@@ -92,10 +95,10 @@ const Home = () => {
                   </p>
                   <div className="md:hidden flex gap-2 text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer">
                     <Coins></Coins>
-                    {userData.credits}
-                    Credits Left
+                    {userData.credits} 
+                     Credits Left
                   </div>
-                  <p className="text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer">Dashboard</p>
+                  <p className="text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer" onClick={()=>navigate("/dashboard")}>Dashboard</p>
                   <p className="text-sm p-2 border-b border-gray-800 text-gray-400 cursor-pointer" onClick={handleLogout}>Logout</p>
                 </div>
                 }
@@ -126,9 +129,9 @@ const Home = () => {
         </motion.p>
         <button
           className="px-10 py-4 rounded-xl bg-white text-black font-semibold hover:scale-105 transition mt-10 cursor-pointer"
-          onClick={() => setOpenModal(true)}
+          onClick={()=>navigate("/dashboard")}
         >
-          Get Started
+          {userData ? "Go to Dashboard" : "Get Started"}
         </button>
       </section>
 
