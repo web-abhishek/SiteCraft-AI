@@ -1,4 +1,5 @@
-import { Scale } from "lucide-react";
+import * as motion from "motion/react-client";
+import { ArrowLeft } from "lucide-react";
 
 const Generate = () => {
   return (
@@ -56,7 +57,7 @@ const Generate = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.96 }}
-            className="px-14 py-4 rounded-2xl font-semibold text-lg bg-white text-black"
+            className="px-14 py-4 rounded-2xl font-semibold text-lg bg-white text-black cursor-pointer"
           >
             Generate Website
           </motion.button>
