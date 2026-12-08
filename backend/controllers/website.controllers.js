@@ -1,3 +1,7 @@
+const generateResponse = require("../config/openRouter.js");
+const { default: extractJson } = require("../utils/extractJson.js");
+const websiteModel = require("../models/website.model.js")
+const userModel = require("../models/user.model.js")
 const masterPrompt = `
 YOU ARE A PRINCIPAL FRONTEND ARCHITECT
 AND A SENIOR UI/UX ENGINEER
@@ -146,19 +150,60 @@ ABSOLUTE RULES
 - IF FORMAT IS BROKEN → RESPONSE IS INVALID
 `;
 
-
-
 const generateWebsite = async (req,res)=>{
 try {
     const {prompt} = req.body;
     if(!prompt){
         return res.status(400).json({message: "prompt is required"})
     }
-    const user = req.user
+    const user = await userModel.findById(req.user._id)
     if(!user){
         return res.status(400).json({message: "User not found"})
     }
+    if(user.credits<50){
+      return res.status(400).json({message: "You have not enough credits  to genearte a website"})
+    }
+    const finalPrompt = masterPrompt.replace("USER_PROMPT", prompt)
+
+    let raw = ""
+    let parsed = null
+    for (let i = 0; i < 2 && !parsed; i++) {
+      raw = await generateResponse(finalPrompt)
+      parsed = extractJson(raw)
+      if(!parsed){
+        raw = await generateResponse(finalPrompt + "\n\nRETURN ONLY RAW JSON.")
+        parsed = extractJson(raw)
+      }
+    }
+    if(!parsed.code){
+      console.log("AI return invalid response", raw)
+      return res.status(400).json({message: "ai return invalid response"})
+    }
+
+    const website = await websiteModel.create({
+      user: user._id,
+      title: prompt.slice(0,60),
+      latestCode: parsed.code,
+      conversation:[
+        {
+          role: "ai",
+          content: parsed.message
+        },
+        {
+          role: "user",
+          content: prompt
+        }
+      ]
+
+      
+    })
+    user.credits=user.credits-50;
+    await user.save()
+    return res.status(201).json({
+      websiteId: website._id,
+      remainingCredits : user.credits     
+    })
 } catch (error) {
-    
+  return res.status(500).json({message: `generate website error ${error}`})   
 }
 }

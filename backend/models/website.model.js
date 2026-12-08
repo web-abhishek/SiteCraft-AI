@@ -46,5 +46,5 @@ const websiteSchema = new mongoose.Schema({
 },{timestamps: true})
 
 const websiteModel = mongoose.model("websites", websiteSchema);
-module.exports = websiteModel;
+module.exports = websiteModel; 
 console.log("website model is ready to use..!")
