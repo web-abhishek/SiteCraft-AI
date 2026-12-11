@@ -207,3 +207,5 @@ try {
   return res.status(500).json({message: `generate website error ${error}`})   
 }
 }
+
+export default generateWebsite;
