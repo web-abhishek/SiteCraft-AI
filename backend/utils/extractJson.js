@@ -1,18 +1,29 @@
-const extractJson = async (text) =>{
-    if(!text){
-        return
-    }
-    const cleaned = text
+
+const extractJson = (text) => {
+  if (!text) {
+    return null;
+  }
+
+  const cleaned = text
     .replace(/```json/gi, "")
     .replace(/```/g, "")
     .trim();
 
-    const firstBrace = cleaned.indexOf('{')
-    const closeBrace = cleaned.indexOf('}')
+  const firstBrace = cleaned.indexOf("{");
+  const closeBrace = cleaned.lastIndexOf("}");
 
-    if(firstBrace==-1 || closeBrace==-1)return null
-    const jsonString = cleaned.slice(firstBrace, closeBrace+1)
-    return JSON.parse(jsonString)
-}
+  if (firstBrace === -1 || closeBrace === -1) {
+    return null;
+  }
+
+  const jsonString = cleaned.slice(firstBrace, closeBrace + 1);
+
+  try {
+    return JSON.parse(jsonString);
+  } catch (error) {
+    console.error("JSON parsing failed:", error.message);
+    return null;
+  }
+};
 
 export default extractJson;

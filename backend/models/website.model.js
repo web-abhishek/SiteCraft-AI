@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const messageSchema = new mongoose.Schema({
     role:{
         type: String,
-        enum: ["AI", "user"],
+        enum: ["ai", "user"],
         required: true
     },
     content:{
@@ -46,5 +46,5 @@ const websiteSchema = new mongoose.Schema({
 },{timestamps: true})
 
 const websiteModel = mongoose.model("websites", websiteSchema);
-module.exports = websiteModel; 
+export default websiteModel;
 console.log("website model is ready to use..!")

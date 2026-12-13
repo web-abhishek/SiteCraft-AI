@@ -1,7 +1,8 @@
-const generateResponse = require("../config/openRouter.js");
-const { default: extractJson } = require("../utils/extractJson.js");
-const websiteModel = require("../models/website.model.js")
-const userModel = require("../models/user.model.js")
+import generateResponse from "../config/openRouter.js";
+import extractJson from "../utils/extractJson.js";
+import websiteModel from "../models/website.model.js";
+import userModel from "../models/user.model.js";
+
 const masterPrompt = `
 YOU ARE A PRINCIPAL FRONTEND ARCHITECT
 AND A SENIOR UI/UX ENGINEER
@@ -157,13 +158,14 @@ try {
         return res.status(400).json({message: "prompt is required"})
     }
     const user = await userModel.findById(req.user._id)
+    console.log(user)
     if(!user){
         return res.status(400).json({message: "User not found"})
     }
     if(user.credits<50){
-      return res.status(400).json({message: "You have not enough credits  to genearte a website"})
+      return res.status(400).json({message: "You have not enough credits to genearte a website"})
     }
-    const finalPrompt = masterPrompt.replace("USER_PROMPT", prompt)
+    const finalPrompt = masterPrompt.replace("{USER_PROMPT}", prompt)
 
     let raw = ""
     let parsed = null
@@ -174,8 +176,10 @@ try {
         raw = await generateResponse(finalPrompt + "\n\nRETURN ONLY RAW JSON.")
         parsed = extractJson(raw)
       }
+      console.log(raw)
+      console.log(parsed)
     }
-    if(!parsed.code){
+    if(!parsed || !parsed.code){
       console.log("AI return invalid response", raw)
       return res.status(400).json({message: "ai return invalid response"})
     }

@@ -10,11 +10,15 @@ const Generate = () => {
   const [prompt, setPrompt] = useState("")
 
   const handleGenerateWebsite= async()=>{
+    if (!prompt.trim()) {
+      setError("Please describe your website first.");
+      return;
+    }
     try {
       const result = await axios.post(`${serverUrl}/api/website/generate`,{prompt},{withCredentials:true})
-      console.log(result)
+      console.log(result.data)
     } catch (error) {
-      console.log(error)
+      console.log("Backend error details:", error.response?.data);
     }
   }
 

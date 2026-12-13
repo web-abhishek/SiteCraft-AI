@@ -1,7 +1,7 @@
 import generateWebsite from '../controllers/website.controllers.js';
 import isAuth from '../middlewares/isAuth.js';
 
-const express = require('express');
+import express from 'express'
 
 const websiteRouter = express.Router();
 
