@@ -38,10 +38,11 @@ const websiteSchema = new mongoose.Schema({
     deployUrl:{
         type: String
     },
-    slug:{
-        type:String,
-        unique: true
-    }
+    slug: {
+    type: String,
+    unique: true,
+    sparse: true
+}
 
 },{timestamps: true})
 

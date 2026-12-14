@@ -14,6 +14,7 @@ function App() {
         <Route path="/" element={<Home/>} ></Route>
         <Route path="/dashboard" element={userData ? <Dashboard/> : <Home/> }></Route>
         <Route path="/generate" element={userData ? <Generate/> : <Home/>}></Route>
+        
       </Routes>
     </BrowserRouter>
   )
