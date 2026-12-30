@@ -219,4 +219,25 @@ try {
 }
 }
 
-module.exports = generateWebsite
+const getWebsiteById = async (req, res) => {
+    try{
+      const website = await websiteModel.findOne({
+        _id:req.params.id,
+        user:req.user._id
+      })
+      // console.log(website._id);
+      // console.log(website.user);
+      
+      if(!website){
+        return res.status(400).json({"message": "Website Not Found."})
+      }
+
+      return res.status(200).json(website)
+    }
+    catch(error){
+      return res.status(500).json({"message":`Get website by id error: ${error}`})
+    }
+}
+
+
+module.exports = {generateWebsite , getWebsiteById}

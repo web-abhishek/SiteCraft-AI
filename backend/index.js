@@ -23,15 +23,13 @@ app.use(cors({
     credentials: true
     },
 ));
-console.log("Auth Router:", typeof authRouter);
-console.log("User Router:", typeof userRouter);
-console.log("Website Router:", typeof websiteRouter);
+// console.log("Auth Router:", typeof authRouter);
+// console.log("User Router:", typeof userRouter);
+// console.log("Website Router:", typeof websiteRouter);
 
 app.use("/api/auth", authRouter);
 app.use("/api/user", userRouter);
 app.use("/api/website", websiteRouter);
-
-
 
 app.listen(port, ()=>{
     console.log(`Server Has started at ${port}`)

@@ -3,12 +3,13 @@
 
 // import express from 'express'
 
-const generateWebsite = require('../controllers/website.controllers.js');
+const {generateWebsite, getWebsiteById} = require('../controllers/website.controllers.js');
 const isAuth = require('../middlewares/isAuth.js');
 const express = require('express');
 
 const websiteRouter = express.Router();
 
 websiteRouter.post('/generate', isAuth, generateWebsite)
+websiteRouter.get('/get-by-id/:id', isAuth, getWebsiteById)
 
 module.exports= websiteRouter;
