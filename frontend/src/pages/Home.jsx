@@ -13,7 +13,7 @@ const Home = () => {
   const [openModal, setOpenModal] = useState(false);
   const [openProfile, setOpenProfile] = useState(false)
   const userData = useSelector((store) => store.user.userData);
-  console.log(userData);
+  // console.log(userData);
 
   const dispatch = useDispatch();
 

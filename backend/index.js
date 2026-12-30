@@ -5,7 +5,9 @@ const authRouter = require("./routes/auth.routes.js");
 const cookieParser = require("cookie-parser")
 const cors = require("cors");
 const userRouter = require("./routes/user.routes.js");
-const { default: websiteRouter } = require("./routes/website.routes.js");
+// const { default: websiteRouter } = require("./routes/website.routes.js");
+const websiteRouter = require("./routes/website.routes.js");
+
 dotenv.config()
 
 const app = express();
@@ -21,11 +23,15 @@ app.use(cors({
     credentials: true
     },
 ));
+console.log("Auth Router:", typeof authRouter);
+console.log("User Router:", typeof userRouter);
+console.log("Website Router:", typeof websiteRouter);
 
 app.use("/api/auth", authRouter);
 app.use("/api/user", userRouter);
-
 app.use("/api/website", websiteRouter);
+
+
 
 app.listen(port, ()=>{
     console.log(`Server Has started at ${port}`)

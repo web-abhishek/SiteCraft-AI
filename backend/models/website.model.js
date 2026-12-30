@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-
+// import mongoose from "mongoose";
+const mongoose = require("mongoose");
 const messageSchema = new mongoose.Schema({
     role:{
         type: String,
@@ -59,5 +59,5 @@ websiteSchema.pre("validate", function () {
 });
 
 const websiteModel = mongoose.model("websites", websiteSchema);
-export default websiteModel;
+module.exports= websiteModel
 console.log("website model is ready to use..!")

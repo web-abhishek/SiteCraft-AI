@@ -1,7 +1,14 @@
-import generateResponse from "../config/openRouter.js";
-import extractJson from "../utils/extractJson.js";
-import websiteModel from "../models/website.model.js";
-import userModel from "../models/user.model.js";
+// import generateResponse from "../config/openRouter.js";
+// import extractJson from "../utils/extractJson.js";
+// import websiteModel from "../models/website.model.js";
+// import userModel from "../models/user.model.js";
+
+
+const generateResponse = require("../config/openRouter.js");
+const extractJson = require("../utils/extractJson.js");
+const websiteModel = require("../models/website.model.js");
+const userModel = require("../models/user.model.js");
+
 
 const masterPrompt = `
 YOU ARE A PRINCIPAL FRONTEND ARCHITECT
@@ -212,4 +219,4 @@ try {
 }
 }
 
-export default generateWebsite;
+module.exports = generateWebsite

@@ -26,4 +26,4 @@ const extractJson = (text) => {
   }
 };
 
-export default extractJson;
+module.exports = extractJson
