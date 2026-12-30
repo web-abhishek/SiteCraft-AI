@@ -46,6 +46,18 @@ const websiteSchema = new mongoose.Schema({
 
 },{timestamps: true})
 
+websiteSchema.pre("validate", function () {
+    if (!this.slug) {
+        const baseSlug = (this.title || "untitled-website")
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+
+        this.slug = `${baseSlug}-${this._id.toString().slice(-6)}`;
+    }
+});
+
 const websiteModel = mongoose.model("websites", websiteSchema);
 export default websiteModel;
 console.log("website model is ready to use..!")
