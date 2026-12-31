@@ -11,8 +11,7 @@ const Editor = ()=>{
     const [website, setWebsite] = useState(null)
     const [error, setError] = useState("")
 
-    // const iframeRef = useRef(null)
-
+    const iframeRef = useRef(null)
 
     useEffect(()=>{
         const handleGetWebsite = async () => {
@@ -28,6 +27,14 @@ const Editor = ()=>{
         }
         handleGetWebsite()
     },[id])
+
+    // useEffect(()=>{
+    //     if(!iframeRef.current || !website.latestCode) return;
+    //     const blob = new Blob([website.latestCode], {type:"text/html"})
+    //     const url = URL.createObjectURL(blob)
+    //     iframeRef.current.src = url
+    //     return ()=>
+    // },[])
 
     if(error){
         return(
