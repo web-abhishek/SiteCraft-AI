@@ -158,7 +158,7 @@ ABSOLUTE RULES
 - IF FORMAT IS BROKEN → RESPONSE IS INVALID
 `;
 
-const generateWebsite = async (req,res)=>{
+const generateWebsite = async (req,res)=> {
 try {
     const {prompt} = req.body;
     if(!prompt){
@@ -239,5 +239,81 @@ const getWebsiteById = async (req, res) => {
     }
 }
 
+const changes = async (req, res) => {
+      try {
+        const {prompt} = req.body;
+        if(!prompt){
+            return res.status(400).json({message: "prompt is required"})
+        }
+         const website = await websiteModel.findOne({
+            _id:req.params.id,
+            user:req.user._id
+          })
+          // console.log(website._id);
+          // console.log(website.user);
+          
+          if(!website){
+            return res.status(400).json({"message": "Website Not Found."})
+          }
+        const user = await userModel.findById(req.user._id)
+        console.log(user)
+        if(!user){
+            return res.status(400).json({message: "User not found"})
+        }
+        if(user.credits<25){
+          return res.status(400).json({message: "You have not enough credits to genearte a website"})
+        }
+
+        const updatePrompt = `
+          UPDATE THIS HTML WEBSITE.
+          CURRENT CODE:
+          ${website.latestCode}
+
+          USER REQUEST:
+          ${prompt}
+
+          RETURN RAW JSON ONLY:
+          {
+            "message": "Short confirmation",
+            "code": "<UPDATED FULL HTML>"
+          }
+        `
+        let raw = ""
+        let parsed = null
+        for (let i = 0; i < 2 && !parsed; i++) {
+          raw = await generateResponse(finalPrompt)
+          parsed = extractJson(raw)
+          if(!parsed){
+            raw = await generateResponse(finalPrompt + "\n\nRETURN ONLY RAW JSON.")
+            parsed = extractJson(raw)
+          }
+          console.log(raw)
+          console.log(parsed)
+        }
+        if(!parsed || !parsed.code){
+          console.log("AI return invalid response", raw)
+          return res.status(400).json({message: "ai return invalid response"})
+        }
+
+        website.conversation.push(
+          {role:"ai", content:parsed.message},
+          {role:"user", content:prompt}
+        )
+
+        website.latestCode = parsed.code
+
+        await website.save()
+
+        user.credits=user.credits-25;
+        await user.save()
+        return res.status(201).json({
+          websiteId: website._id,
+          remainingCredits : user.credits     
+        })
+
+      } catch (error) {
+        
+      }
+}
 
 module.exports = {generateWebsite , getWebsiteById}
