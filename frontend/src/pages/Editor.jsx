@@ -2,7 +2,7 @@ import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { serverUrl } from "../App";
-import { Monitor, Rocket, Code2 } from "lucide-react";
+import { Monitor, Rocket, Code2, Send } from "lucide-react";
 
 const Editor = ()=>{
 
@@ -17,8 +17,8 @@ const Editor = ()=>{
         const handleGetWebsite = async () => {
             try{
                 const result = await axios.get(`${serverUrl}/api/website/get-by-id/${id}`, {withCredentials:true})
-                // console.log(result)
-                setWebsite(result.data)
+                console.log(result)
+                setWebsite(result?.data)
                 }
             catch(error){
                 // console.log(error)
@@ -28,13 +28,13 @@ const Editor = ()=>{
         handleGetWebsite()
     },[id])
 
-    // useEffect(()=>{
-    //     if(!iframeRef.current || !website.latestCode) return;
-    //     const blob = new Blob([website.latestCode], {type:"text/html"})
-    //     const url = URL.createObjectURL(blob)
-    //     iframeRef.current.src = url
-    //     return ()=>
-    // },[])
+    useEffect(()=>{
+        if(!iframeRef.current || !website?.latestCode) return;
+        const blob = new Blob([website?.latestCode], {type:"text/html"})
+        const url = URL.createObjectURL(blob)
+        iframeRef.current.src = url
+        return ()=>URL.revokeObjectURL(url)
+    },[website?.latestCode])
 
     if(error){
         return(
@@ -54,7 +54,7 @@ const Editor = ()=>{
 
     return(
         <div className="h-screen w-screen flex bg-black text-white overflow-hidden">
-            <aside>
+            <aside className="hidden lg:flex w-[380px] flex-col border-r border-white/10 bg-black/80">
                 <Header/>
                 <Chat/>
             </aside>
@@ -68,9 +68,7 @@ const Editor = ()=>{
                         <button className="p-2"> <Monitor size={18}/> </button>
                     </div>
                 </div>
-            {/* <iframe ref={iframeRef}>
-
-            </iframe> */}
+            <iframe ref={iframeRef} className="flex-1 w-full bg-white" />
             </div>
         </div>
     )
@@ -84,6 +82,7 @@ const Editor = ()=>{
     }
     function Chat(){
         return(
+            <>
             <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
                 {
                     website.conversation.map((m,i)=>(
@@ -101,7 +100,16 @@ const Editor = ()=>{
                         </div>
                     ))
                 }
+                
             </div>
+            <div className="p-3 border-t border-white/10">
+                    <div className="flex gap-2">
+                        <textarea row="1" placeholder="Describe Changes..." className="flex-1 resize-none rounded-2xl px-4
+                        py-3 bg-white/5 border border-white/10 text-sm outline-none"></textarea>
+                        <button className="px-4 py-3 rounded-2xl bg-white text-black"> <Send/> </button>
+                    </div>
+                </div>
+            </>
         )
     }
 }
